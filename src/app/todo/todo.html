@@ -1,0 +1,14 @@
+
+<h1>liste des taches a faire</h1>
+<input type="text" [(ngModel)]="text" placeholder="ajouter votre tache ici">
+<button (click)="ajout()">Ajouter une tache</button>
+<ul>
+    @for (todo of todos; track todo.id) 
+    {
+        <li>
+            {{todo.task}}
+            <button (click)="modif(todo)">Modifier</button>
+            <button (click)="supp(todo.id)">Supprimer</button>
+        </li>
+    }
+</ul>
